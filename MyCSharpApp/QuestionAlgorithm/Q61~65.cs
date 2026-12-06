@@ -178,6 +178,85 @@ class Q61_65{
         // {
         //     Console.WriteLine(dp[i]);
         // }
+
+        // // A64&B64
+        // int N = NextInt();
+        // int M = NextInt();
+        // List<(int to,int weight)>[] Node = new List<(int to,int weight)>[N + 1];
+        // for (int i = 0; i <= N; i++) Node[i] = new List<(int to ,int weight)>();
+        // for (int i = 0; i < M; i++)
+        // {
+        //     int first = NextInt();
+        //     int second = NextInt();
+        //     int third = NextInt();
+        //     Node[first].Add((second,third));
+        //     Node[second].Add((first,third));
+        // }
+        // PriorityQueue<int,int> pq = new PriorityQueue<int,int>();
+        // int[] minlen = new int[N+1];
+        // for(int i = 0; i<N+1; i++) minlen[i] = 1000; minlen[1] = 0;
+        // pq.Enqueue(1,0);
+        // int nowdis = 0;
+        // int now = 0;
+        // int[] s = new int[N+1]; s[1] = 1;
+        // while(now != N)
+        // {
+        //     now = pq.Dequeue();
+        //     nowdis = minlen[now];
+        //     for(int i = 0; i<Node[now].Count(); i++)
+        //     {
+        //         var edge = Node[now][i];
+        //         int nextNode = edge.to;
+        //         int cost = edge.weight;
+        //         if(minlen[nextNode]> nowdis+cost)
+        //         {
+        //             pq.Enqueue(nextNode, nowdis + cost);
+        //             minlen[nextNode] = nowdis + cost;
+        //             s[nextNode] = s[now]*10 + nextNode;
+        //         }
+        //     } 
+        // }
+        // foreach(int a in minlen)
+        // {
+        //     Console.WriteLine(a);
+        // }
+        // Console.WriteLine(s[N]);
+
+        // // A65
+        // int N = NextInt();
+        // List<int>[] Node = new List<int>[N + 1];
+        // for (int i = 0; i <= N; i++) Node[i] = new List<int>();
+        // for (int i = 2; i < N+1; i++)
+        // {
+        //     Node[i].Add(NextInt());
+        // }
+        // int[] array = new int[N+1];
+        // for(int i = N; i>1; i--)
+        // {
+        //     array[Node[i][0]] += array[i]+1;
+        // }
+        // foreach(int i in array)
+        // {
+        //     Console.Write(i+" ");
+        // }
+
+        // B65
+        int N = NextInt();
+        int M = N-1;
+        List<int>[] Node = new List<int>[N + 1];
+        for (int i = 0; i <= N; i++) Node[i] = new List<int>();
+        for (int i = 0; i < M; i++)
+        {
+            int first = NextInt();
+            int second = NextInt();
+            Node[first].Add((second));
+            Node[second].Add((first));
+        }
+        int[] rank = new int[N+1];
+        int T = NextInt();
+        bool[] bnode = new bool[N+1];
+        DFS2(Node,bnode, T, rank, 0);
+        for(int i = 1; i <= N; i++) Console.WriteLine($"{i}번 사원의 랭크는{rank[i]}");
     }
     public static void DFS(List<int>[] Node,bool[] bnode, int n)
     {
@@ -188,5 +267,18 @@ class Q61_65{
             if(!bnode[nex]) DFS(Node,bnode,nex); 
         }
     }
-    
+    public static void DFS2(List<int>[] Node,bool[] bnode, int n, int[] rank,int nowcount)
+    {
+        bnode[n] = true;
+        nowcount += 1;
+        for(int i = 0; i<Node[n].Count; i++)
+        {
+            int nex = Node[n][i];
+            if(!bnode[nex]) {
+                DFS2(Node,bnode,nex,rank,nowcount);
+            } 
+        }
+        nowcount -= 1;
+        rank[n] = nowcount;
+    }
 }
